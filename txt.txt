@@ -1,0 +1,36 @@
+1.
+
+# Création du dossier principal
+mkdir mon-projet && cd mon-projet
+
+# Initialisation du package.json racine (pour tout lancer d'un coup)
+npm init -y
+npm install -D concurrently
+
+2.
+
+# Dans le dossier racine
+npm create vite@latest frontend -- --template react
+cd frontend
+npm install
+# Pour lancer uniquement le front : npm run dev
+
+3.
+
+# Dans le dossier racine
+mkdir backend && cd backend
+npm init -y
+npm install express cors
+touch index.js
+# Ajouter "start": "node index.js" dans package.json
+# Pour lancer uniquement le back : npm start
+
+4.
+
+"scripts": {
+  "dev": "concurrently \"npm run dev --prefix frontend\" \"npm start --prefix backend\""
+}
+
+5.
+
+npm run dev
