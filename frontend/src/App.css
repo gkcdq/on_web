@@ -1,28 +1,99 @@
+
+#title_center
+{
+  display: flex;
+  position: fixed;
+  align-self: center;
+  top: 3%;
+  margin-right: 38%;
+  font-size: 200%;
+  z-index: 1001;
+  color: beige;
+}
+
 #center {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  width: 100%;
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  padding: 1rem 2rem;
+  background-color: rgba(136, 105, 14, 0.425);
+  color: rgb(46, 166, 42);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.navbar-links {
+  flex: 2;
+  list-style:lower-greek;
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  color: rgb(155, 37, 37);
+  margin-left:50%; 
+  padding: 0;
+  justify-content: center;
+}
+
+.navbar-links a {
+  color: beige;
 }
 
 
+.navbar-logo img {
+  height: 50px; 
+  width: auto;     
+  display: block; 
+}
 
-#title-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
-  justify-content: center;
-  position: absolute;     
-  top: 3%;
-  left: 0;
-  width: 100%;         
-  color: rgb(136, 255, 0);
+body{
+  transition: background-color 0.5s, color 0.5s;
+  background-color: black;
+  color:darkslateblue;
+}
 
+body.rainbow-theme {
+  z-index: 1;
+  background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+  background-size: 500% 1%;
+  animation: rainbow-scroll 1s ease infinite;
+  color: white;
+}
+
+@keyframes rainbow-scroll {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.theme-toggle-btn {
+  align-self: center;
+  width: 60px;
+  padding: 5px;
+  cursor: cell;
+  border-radius: 10px;
+  border: 1px solid aqua;
+  background: transparent;
+  color: inherit;
+  font-size: small;
+  transform: scale(0.9);
 }

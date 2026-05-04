@@ -3,12 +3,10 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  envDir: '../',
   server: {
     watch: {
-      usePolling: true, // Force Vite à vérifier les fichiers régulièrement
+      usePolling: true,
     },
-    host: true, // Nécessaire pour Docker
-    strictPort: true,
-    port: 5173, 
   },
 })
